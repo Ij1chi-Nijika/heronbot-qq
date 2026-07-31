@@ -1,0 +1,4 @@
+import nonebot
+
+
+nonebot.init()

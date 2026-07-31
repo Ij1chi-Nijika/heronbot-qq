@@ -1,4 +1,4 @@
-# HeronBot AI 消息审查
+# HeronBot 综合智能体群管机器人
 
 基于 NoneBot2、NapCatQQ 和 OneBot 11 的群消息 AI 审核插件。插件只审核白名单群，违规时撤回原消息并公开警告；同一用户在配置时间窗口内多次违规时，按阈值阶梯禁言。文字和可访问的网络图片均可交给支持视觉的模型审核。
 
@@ -48,10 +48,10 @@ AI_MODERATION_VIOLATION_WINDOW_DAYS=7
 启动机器人：
 
 ```bash
-uv run python bot.py
+uv run bot.py
 ```
-
-机器人 QQ 必须是白名单群的管理员，否则无法撤回普通成员消息或执行禁言。群主、其他管理员的消息仍会审核和警告，但 QQ 权限规则可能阻止机器人撤回或禁言他们；免审账号可放入 `AI_MODERATION_EXEMPT_USERS`。
+> **TIPS**
+> 机器人 QQ 必须是白名单群的管理员，否则无法撤回普通成员消息或执行禁言。群主、其他管理员的消息仍会审核和警告，但 QQ 权限规则可能阻止机器人撤回或禁言他们；免审账号可放入 `AI_MODERATION_EXEMPT_USERS`。
 
 ## 管理命令
 

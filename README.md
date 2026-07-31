@@ -50,7 +50,7 @@ AI_MODERATION_VIOLATION_WINDOW_DAYS=7
 ```bash
 uv run bot.py
 ```
-> **TIPS**
+> **TIPS**  
 > 机器人 QQ 必须是白名单群的管理员，否则无法撤回普通成员消息或执行禁言。群主、其他管理员的消息仍会审核和警告，但 QQ 权限规则可能阻止机器人撤回或禁言他们；免审账号可放入 `AI_MODERATION_EXEMPT_USERS`。
 
 ## 管理命令

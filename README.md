@@ -87,3 +87,7 @@ AI_MODERATION_ADMIN_USERS=[12345678,87654321]
 uv sync --frozen
 uv run pytest
 ```
+
+## 证书
+
+本项目采用LGPL-V3.0证书开源

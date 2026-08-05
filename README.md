@@ -1,6 +1,6 @@
 # HeronBot 综合智能体群管机器人
 
-基于 NoneBot2、NapCatQQ 和 OneBot 11 的群消息 AI 审核插件。插件只审核白名单群，违规时撤回原消息并公开警告；同一用户在配置时间窗口内多次违规时，按阈值阶梯禁言。文字和可访问的网络图片均可交给支持视觉的模型审核。
+基于 [NoneBot2](https://github.com/nonebot/nonebot2)、[NapCatQQ](https://github.com/NapNeko/NapCatQQ) 和 [OneBot11](https://github.com/botuniverse/onebot-11) 的群消息 AI 审核插件。插件只审核白名单群，违规时撤回原消息并公开警告；同一用户在配置时间窗口内多次违规时，按阈值阶梯禁言。文字和可访问的网络图片均可交给支持视觉的模型审核。
 
 ## 安装
 

@@ -17,7 +17,7 @@ cp .env.example .env
 uv sync --frozen --no-dev
 ```
 
-项目同时提供 `requirements.txt` 作为生产依赖清单；在不使用项目锁文件的传统环境中，也可以执行 `uv pip install -r requirements.txt`。
+项目同时提供 `requirements.txt` 作为生产依赖清单；在不使用项目锁文件的传统环境中，也可以执行 `uv pip install -r requirements.txt`。LGPL-V3.0
 
 编辑 `.env`，至少设置：
 
@@ -90,4 +90,4 @@ uv run pytest
 
 ## 证书
 
-本项目采用LGPLv3证书开源
+本项目基于Nonebot2，采用LGPLv3证书开源

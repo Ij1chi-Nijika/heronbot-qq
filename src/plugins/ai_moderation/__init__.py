@@ -69,9 +69,9 @@ HELP_MESSAGE = (
     "!mute @某人 <时长> - 手动禁言，如 30、90s、2h、1d（管理员）\n"
     "!ban @某人 - 将成员踢出群（管理员）\n"
     "!block @某人 - 加入黑名单并踢出群（管理员）\n"
-    "!unblock @某人 - 移出黑名单（管理员）"
+    "!unblock <QQ号> - 移出黑名单（管理员）\n"
     ">------------------------------<\n"
-    "Powered by HeronSoftware.Std"
+    "Powered by HeronStudio.Std"
 )
 
 
@@ -356,6 +356,7 @@ async def reject_blocked_join(bot: Bot, event: GroupRequestEvent) -> None:
             flag=event.flag,
             sub_type=event.sub_type,
             approve=False,
+            message="试图进入本群，但是被拦截了, 原因: blocked user are not allowed to join the group",
             reason="试图进入本群，但是被拦截了, 原因: blocked user are not allowed to join the group",
         )
     except Exception:
@@ -364,7 +365,7 @@ async def reject_blocked_join(bot: Bot, event: GroupRequestEvent) -> None:
             event.user_id,
             event.group_id,
         )
-
+    await bot.send_group_msg(group_id=event.group_id, message=message)
 
 @blocked_increase.handle()
 async def kick_blocked_join(bot: Bot, event: GroupIncreaseNoticeEvent) -> None:

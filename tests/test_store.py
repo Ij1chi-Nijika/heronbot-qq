@@ -66,3 +66,22 @@ async def test_delete_user_violations_only_affects_target_in_group(tmp_path) -> 
     assert await store.delete_user_violations(1, 2) == 0
     assert await store.delete_user_violations(1, 3) == 1
     assert await store.delete_user_violations(2, 2) == 1
+
+
+@pytest.mark.asyncio
+async def test_blocked_users_are_persistent_and_scoped_by_group(tmp_path) -> None:
+    db_path = tmp_path / "moderation.db"
+    store = ViolationStore(db_path, window_days=7)
+    await store.initialize()
+
+    assert await store.block_user(1, 2) is True
+    assert await store.block_user(1, 2) is False
+    assert await store.is_blocked(1, 2) is True
+    assert await store.is_blocked(2, 2) is False
+
+    reloaded_store = ViolationStore(db_path, window_days=7)
+    await reloaded_store.initialize()
+    assert await reloaded_store.is_blocked(1, 2) is True
+    assert await reloaded_store.unblock_user(1, 2) is True
+    assert await reloaded_store.unblock_user(1, 2) is False
+    assert await reloaded_store.is_blocked(1, 2) is False

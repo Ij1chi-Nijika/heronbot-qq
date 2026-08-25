@@ -46,7 +46,6 @@ class Config(BaseModel):
             raise ValueError("ai_moderation_violation_window_days must be at least 1")
         return value
 
-
 def parse_mute_ladder(value: str) -> list[tuple[int, int]]:
     ladder: list[tuple[int, int]] = []
     for item in value.split(","):

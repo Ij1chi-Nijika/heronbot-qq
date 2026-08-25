@@ -41,6 +41,44 @@ class ViolationStore:
                 )
                 """
             )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS blocked_users (
+                    group_id INTEGER NOT NULL,
+                    user_id INTEGER NOT NULL,
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY (group_id, user_id)
+                )
+                """
+            )
+
+    async def block_user(self, group_id: int, user_id: int) -> bool:
+        async with self._lock:
+            with sqlite3.connect(self.path) as db:
+                cursor = db.execute(
+                    "INSERT OR IGNORE INTO blocked_users "
+                    "(group_id, user_id, created_at) VALUES (?, ?, ?)",
+                    (group_id, user_id, datetime.now(timezone.utc).isoformat()),
+                )
+        return cursor.rowcount > 0
+
+    async def unblock_user(self, group_id: int, user_id: int) -> bool:
+        async with self._lock:
+            with sqlite3.connect(self.path) as db:
+                cursor = db.execute(
+                    "DELETE FROM blocked_users WHERE group_id = ? AND user_id = ?",
+                    (group_id, user_id),
+                )
+        return cursor.rowcount > 0
+
+    async def is_blocked(self, group_id: int, user_id: int) -> bool:
+        async with self._lock:
+            with sqlite3.connect(self.path) as db:
+                row = db.execute(
+                    "SELECT 1 FROM blocked_users WHERE group_id = ? AND user_id = ?",
+                    (group_id, user_id),
+                ).fetchone()
+        return row is not None
 
     async def is_enabled(self, group_id: int) -> bool:
         async with self._lock:

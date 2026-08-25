@@ -1,4 +1,0 @@
-import nonebot
-
-
-nonebot.init()
